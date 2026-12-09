@@ -17,7 +17,7 @@
     "@hocuspocus/extension-logger": "^4.9.0",
     "@hocuspocus/server": "^4.9.0",
     "@slate-yjs/core": "workspace:^",
-    "slate": "^0.147.4",
+    "slate": "^0.147.7",
     "y-protocols": "^1.0.7",
     "yjs": "^13.6.33"
   }
