@@ -138,11 +138,13 @@ function ClientEditor({
   testId,
   autoFocus = false,
   synced = true,
+  showNames = true,
 }: {
   client: Client;
   testId: string;
   autoFocus?: boolean;
   synced?: boolean;
+  showNames?: boolean;
 }) {
   const { editor } = client;
   useEffect(() => {
@@ -158,11 +160,9 @@ function ClientEditor({
       {autoFocus ? (
         <Editable data-testid={testId} autoFocus />
       ) : (
-        <>
-          <DecoratedEditable testId={testId} />
-          <RemoteCursorNames />
-        </>
+        <DecoratedEditable testId={testId} />
       )}
+      {showNames && <RemoteCursorNames />}
     </Slate>
   );
 }
@@ -241,6 +241,40 @@ describe('slate-react integration', () => {
     const caret = editorB.querySelector('[data-testid="remote-caret"]');
     expect(caret?.textContent).toBe('alice');
     expect(screen.getAllByTestId('cursor-names')[1].textContent).toBe('alice');
+  });
+
+  it('shows cursors that were already there when the store subscribes', async () => {
+    const a = createClient('alice');
+    const b = createClient('bob');
+    seed(a, 'hello');
+    link(a, b);
+
+    // b renders nothing that reads remote cursors, so its cursor store has
+    // no subscribers when b connects and when alice selects.
+    let rerender: ReturnType<typeof render>['rerender'] = () => {};
+    await act(async () => {
+      ({ rerender } = render(
+        <>
+          <ClientEditor client={a} testId="a" showNames={false} />
+          <ClientEditor client={b} testId="b" autoFocus showNames={false} />
+        </>
+      ));
+    });
+
+    await act(async () => {
+      Transforms.select(a.editor, { path: [0, 0], offset: 2 });
+    });
+
+    await act(async () => {
+      rerender(
+        <>
+          <ClientEditor client={a} testId="a" showNames={false} />
+          <ClientEditor client={b} testId="b" autoFocus />
+        </>
+      );
+    });
+
+    expect(screen.getByTestId('cursor-names').textContent).toBe('alice');
   });
 
   it('disconnects on unmount and stops applying remote edits', async () => {
