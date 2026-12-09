@@ -23,6 +23,6 @@ export default defineConfig({
     // FUZZ_SEED or FUZZ_CENSUS to change how it runs.
     exclude: process.env.FUZZ
       ? ['**/node_modules/**']
-      : ['**/node_modules/**', 'packages/core/test/fuzz/**'],
+      : ['**/node_modules/**', 'packages/*/test/fuzz/**'],
   },
 });
