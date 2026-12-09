@@ -54,7 +54,8 @@
     "@slate-yjs/core": "^1.0.0",
     "react": ">=16.8.0",
     "slate": ">=0.70.0",
-    "slate-react": ">=0.70.0",
+    "slate-dom": ">=0.147.0",
+    "slate-react": ">=0.147.0",
     "yjs": "^13.5.29"
   },
   "bugs": {

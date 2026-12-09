@@ -1,6 +1,5 @@
 import { BaseRange, Editor, Path, Range, Text } from 'slate';
 import { ReactEditor } from 'slate-react';
-import { reactEditorToDomRangeSafe } from './react-editor-to-dom-range-safe';
 
 export type SelectionRect = {
   width: number;
@@ -32,7 +31,7 @@ export function getOverlayPosition(
   { yOffset, xOffset, shouldGenerateOverlay }: GetSelectionRectsOptions
 ): OverlayPosition {
   const [start, end] = Range.edges(range);
-  const domRange = reactEditorToDomRangeSafe(editor, range);
+  const domRange = ReactEditor.resolveDOMRange(editor, range);
   if (!domRange) {
     return {
       caretPosition: null,
@@ -50,7 +49,13 @@ export function getOverlayPosition(
   let caretPosition: CaretPosition | null = null;
   const isBackward = Range.isBackward(range);
   for (const [node, path] of nodeIterator) {
-    const domNode = ReactEditor.toDOMNode(editor, node);
+    const domNode = ReactEditor.resolveDOMNode(editor, node);
+    if (!domNode) {
+      // Text that slate-react hasn't rendered yet, e.g. a remote insert the
+      // overlay measures before the editor re-renders. Leave it out; the
+      // overlay is measured again when the editor re-renders.
+      continue;
+    }
 
     const isStartNode = Path.equals(path, start.path);
     const isEndNode = Path.equals(path, end.path);
