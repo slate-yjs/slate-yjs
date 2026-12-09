@@ -34,6 +34,13 @@ function createRemoteCursorStateStore<
         onStoreChangeListeners.forEach((listener) => listener());
       };
       CursorEditor.on(editor, 'change', changeHandler);
+
+      // Changes made while nothing was subscribed were never seen, so read
+      // every client's current state on the next snapshot.
+      editor.awareness
+        .getStates()
+        .forEach((_, clientId) => addChanged(clientId));
+      Object.keys(cursors).forEach((clientId) => addChanged(Number(clientId)));
     }
 
     return () => {
