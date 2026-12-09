@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react';
 import { BaseRange, NodeMatch, Text } from 'slate';
+import { useSlate } from 'slate-react';
 import { getCursorRange } from '../utils/getCursorRange';
 import {
   CaretPosition,
@@ -56,6 +57,10 @@ export function useRemoteCursorOverlayPositions<
   ...opts
 }: UseRemoteCursorOverlayPositionsOptions<TContainer> = {}) {
   const editor = useRemoteCursorEditor<TCursorData>();
+  // Re-render on every editor change: an edit before a remote cursor moves
+  // it on screen without changing its awareness state. Ranges are cached per
+  // document, so a change that leaves the document alone isn't re-measured.
+  useSlate();
   const cursorStates = useRemoteCursorStates<TCursorData>();
   const requestRerender = useRequestRerender();
 
@@ -80,6 +85,13 @@ export function useRemoteCursorOverlayPositions<
     // We have a container ref but the ref is null => container
     // isn't mounted to we can't calculate the selection rects.
     if (containerRef && !containerRef.current) {
+      return;
+    }
+
+    // Slate clears `operations` once it has flushed onChange, so pending
+    // operations mean the DOM doesn't show the current value yet. Measuring
+    // now would cache stale positions; the re-render after onChange measures.
+    if (editor.operations.length > 0) {
       return;
     }
 

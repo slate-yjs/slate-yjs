@@ -55,7 +55,8 @@ export function getOverlayPosition(
       domNode = ReactEditor.toDOMNode(editor, node);
     } catch (e) {
       // Text that slate-react hasn't rendered yet, e.g. a remote insert the
-      // overlay measures before the editor re-renders. Leave it out.
+      // overlay measures before the editor re-renders. Leave it out; the
+      // overlay is measured again when the editor re-renders.
       continue;
     }
 
