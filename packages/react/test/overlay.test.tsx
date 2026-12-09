@@ -173,4 +173,53 @@ describe('useRemoteCursorOverlayPositions', () => {
     expect(overlay).toHaveLength(1);
     expect(overlay[0].caretPosition).not.toBeNull();
   });
+
+  it('measures again once the remote insert renders', async () => {
+    const { a, b, deliver } = createPair(['one', 'two']);
+
+    await act(async () => {
+      render(<ClientEditor client={b} />);
+      YjsEditor.connect(a.editor);
+    });
+
+    await act(async () => {
+      Transforms.insertNodes(
+        a.editor,
+        { type: 'paragraph', children: [{ text: 'new' }] } as Descendant,
+        { at: [1] }
+      );
+      Transforms.select(a.editor, { path: [2, 0], offset: 2 });
+    });
+    await act(async () => deliver());
+
+    // 'two' is the third paragraph now.
+    expect(overlay[0].caretPosition).toEqual({ top: 40, left: 2, height: 20 });
+  });
+
+  it('moves a remote caret when a change above it moves its text', async () => {
+    const { a, b, deliver } = createPair(['one', 'two']);
+
+    await act(async () => {
+      render(<ClientEditor client={b} />);
+      YjsEditor.connect(a.editor);
+    });
+
+    await act(async () => {
+      Transforms.select(a.editor, { path: [1, 0], offset: 2 });
+    });
+    await act(async () => deliver());
+    expect(overlay[0].caretPosition).toEqual({ top: 20, left: 2, height: 20 });
+
+    // b adds a paragraph above alice's caret. Alice's awareness state
+    // doesn't change, so only the document change can move the caret.
+    await act(async () => {
+      Transforms.insertNodes(
+        b.editor,
+        { type: 'paragraph', children: [{ text: 'new' }] } as Descendant,
+        { at: [0] }
+      );
+    });
+
+    expect(overlay[0].caretPosition).toEqual({ top: 40, left: 2, height: 20 });
+  });
 });
