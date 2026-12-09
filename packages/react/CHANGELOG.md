@@ -1,5 +1,19 @@
 # @slate-yjs/react
 
+## 1.2.0
+
+### Minor Changes
+
+- [#498](https://github.com/slate-yjs/slate-yjs/pull/498) [`fd40f1a`](https://github.com/slate-yjs/slate-yjs/commit/fd40f1ae218fe7e079229595c7780f2a898fda94) Thanks [@juliankrispel](https://github.com/juliankrispel)! - `@slate-yjs/react` now needs `slate-react` and `slate-dom` 0.147.0 or later. The cursor overlay looks up DOM nodes and ranges with `ReactEditor.resolveDOMNode` and `ReactEditor.resolveDOMRange`, which return `null` instead of throwing.
+
+### Patch Changes
+
+- [#498](https://github.com/slate-yjs/slate-yjs/pull/498) [`fd40f1a`](https://github.com/slate-yjs/slate-yjs/commit/fd40f1ae218fe7e079229595c7780f2a898fda94) Thanks [@juliankrispel](https://github.com/juliankrispel)! - `useRemoteCursorOverlayPositions` no longer throws "Cannot resolve a DOM node from Slate node" when a remote selection spans text that hasn't rendered yet. This happened when an awareness update re-rendered the overlay right after a remote insert, before the editor had re-rendered.
+
+- [#498](https://github.com/slate-yjs/slate-yjs/pull/498) [`fd40f1a`](https://github.com/slate-yjs/slate-yjs/commit/fd40f1ae218fe7e079229595c7780f2a898fda94) Thanks [@juliankrispel](https://github.com/juliankrispel)! - `useRemoteCursorOverlayPositions` now measures again after every document change. Before, a remote caret stayed where it was drawn when an edit above it moved its text, until that collaborator's cursor changed or the container resized.
+
+- [#497](https://github.com/slate-yjs/slate-yjs/pull/497) [`3d2e464`](https://github.com/slate-yjs/slate-yjs/commit/3d2e464897f70d606063a4a04e591e5d9ef7148b) Thanks [@juliankrispel](https://github.com/juliankrispel)! - Remote cursors that were already there now show when the first cursor hook mounts after the editor has connected. Before, they only appeared once that collaborator's cursor changed.
+
 ## 1.1.2
 
 ### Patch Changes
