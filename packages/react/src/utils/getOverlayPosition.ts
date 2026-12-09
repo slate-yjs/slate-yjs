@@ -50,7 +50,14 @@ export function getOverlayPosition(
   let caretPosition: CaretPosition | null = null;
   const isBackward = Range.isBackward(range);
   for (const [node, path] of nodeIterator) {
-    const domNode = ReactEditor.toDOMNode(editor, node);
+    let domNode: HTMLElement;
+    try {
+      domNode = ReactEditor.toDOMNode(editor, node);
+    } catch (e) {
+      // Text that slate-react hasn't rendered yet, e.g. a remote insert the
+      // overlay measures before the editor re-renders. Leave it out.
+      continue;
+    }
 
     const isStartNode = Path.equals(path, start.path);
     const isEndNode = Path.equals(path, end.path);
