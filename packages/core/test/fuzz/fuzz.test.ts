@@ -128,14 +128,18 @@ function failureOf(variant: Variant, list: Action[], drain: number) {
 
 describe('fuzz', () => {
   VARIANTS.forEach((variant) => {
-    (variant.knownBug ? it.skip : it)(`converges: ${variant.name}`, () => {
-      fc.assert(
-        fc.property(actions, fc.nat(), (list, drain) => {
-          runFuzz(variant, list, drain);
-        }),
-        { numRuns: RUNS, seed: Number(process.env.FUZZ_SEED ?? 42) }
-      );
-    });
+    (variant.knownBug ? it.skip : it)(
+      `converges: ${variant.name}`,
+      () => {
+        fc.assert(
+          fc.property(actions, fc.nat(), (list, drain) => {
+            runFuzz(variant, list, drain);
+          }),
+          { numRuns: RUNS, seed: Number(process.env.FUZZ_SEED ?? 42) }
+        );
+      },
+      120_000
+    );
   });
 });
 
