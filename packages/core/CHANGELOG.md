@@ -1,5 +1,13 @@
 # @slate-yjs/core
 
+## 1.1.2
+
+### Patch Changes
+
+- [#506](https://github.com/slate-yjs/slate-yjs/pull/506) [`38c9aaf`](https://github.com/slate-yjs/slate-yjs/commit/38c9aaf21dbc7903e9dabc3a51d46ea406530030) Thanks [@juliankrispel](https://github.com/juliankrispel)! - Return `null` from `relativePositionToSlatePoint` and `relativeRangeToSlateRange` for positions inside content that was deleted but not yet garbage collected, for example a block a peer removed after a local edit in it. These used to throw or resolve to the wrong place, so undo could throw while restoring its selection.
+
+- [#509](https://github.com/slate-yjs/slate-yjs/pull/509) [`3d97b19`](https://github.com/slate-yjs/slate-yjs/commit/3d97b19742a596d5fe666b5d882f1862633f3eb0) Thanks [@juliankrispel](https://github.com/juliankrispel)! - Flush local changes even when a plugin wrapping `onChange` throws before reaching `withYjs`. The changes used to stay queued, and a remote update arriving before the next change applied them to the wrong place, leaving the editor out of step with Yjs.
+
 ## 1.1.1
 
 ### Patch Changes
