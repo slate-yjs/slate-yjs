@@ -32,6 +32,20 @@ export function slatePointToRelativePosition(
   );
 }
 
+function isInDeletedType(sharedRoot: Y.XmlText, type: Y.XmlText) {
+  let item = type._item;
+  while (item) {
+    if (item.deleted) {
+      return true;
+    }
+    if (item.parent === sharedRoot) {
+      return false;
+    }
+    item = (item.parent as Y.XmlText)._item;
+  }
+  return false;
+}
+
 export function absolutePositionToSlatePoint(
   sharedRoot: Y.XmlText,
   slateRoot: Node,
@@ -39,6 +53,13 @@ export function absolutePositionToSlatePoint(
 ): BasePoint | null {
   if (!(type instanceof Y.XmlText)) {
     throw new Error('Absolute position points to a non-XMLText');
+  }
+
+  // Yjs resolves a position inside deleted content, such as a block a peer
+  // removed, to the deleted type when it hasn't been garbage collected. That
+  // content isn't in the document, so the position has no point in it.
+  if (isInDeletedType(sharedRoot, type)) {
+    return null;
   }
 
   const parentPath = getSlatePath(sharedRoot, slateRoot, type);
