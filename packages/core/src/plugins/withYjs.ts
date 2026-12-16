@@ -285,11 +285,27 @@ export function withYjs<T extends Editor>(
 
   const { apply, onChange } = e;
   e.apply = (op) => {
-    if (YjsEditor.connected(e) && YjsEditor.isLocal(e)) {
+    const isLocalChange = YjsEditor.connected(e) && YjsEditor.isLocal(e);
+    const wasQueued = YjsEditor.localChanges(e).length > 0;
+    if (isLocalChange) {
       YjsEditor.storeLocalChange(e, op);
     }
 
     apply(op);
+
+    // Local changes are flushed from onChange, which Slate calls in a
+    // microtask scheduled by apply. If a plugin wrapping onChange throws
+    // before it reaches this editor's onChange, the changes would stay queued,
+    // and a remote update arriving before the next change would apply them to
+    // a document they no longer fit. This microtask runs after onChange and
+    // flushes whatever it left.
+    if (isLocalChange && !wasQueued) {
+      Promise.resolve().then(() => {
+        if (YjsEditor.connected(e) && YjsEditor.localChanges(e).length > 0) {
+          YjsEditor.flushLocalChanges(e);
+        }
+      });
+    }
   };
 
   e.onChange = () => {
