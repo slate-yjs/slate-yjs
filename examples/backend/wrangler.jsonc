@@ -1,0 +1,45 @@
+// `pnpm dev` runs the top-level config locally. CI deploys the production
+// environment, the Worker `slate-yjs-example-backend-production`, with
+// `wrangler deploy --env production`; the account comes from
+// CLOUDFLARE_ACCOUNT_ID.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "slate-yjs-example-backend",
+  "main": "src/index.ts",
+  // The newest date the workerd bundled with wrangler supports.
+  "compatibility_date": "2026-12-08",
+  // @hocuspocus/server imports node:crypto, node:url and node:http.
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "HOCUSPOCUS", "class_name": "HocuspocusDurableObject" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["HocuspocusDurableObject"] },
+  ],
+  "vars": {
+    // The Vite dev server (`pnpm dev`) and preview server (`pnpm serve`).
+    "ALLOWED_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000,http://localhost:4173,http://127.0.0.1:4173",
+  },
+  // examples/frontend/.env points at ws://127.0.0.1:1234.
+  "dev": { "ip": "127.0.0.1", "port": 1234 },
+  "env": {
+    "production": {
+      // Serve only on the custom domain hocuspocus.slate-yjs.dev: no
+      // workers.dev or preview URLs. The domain is attached once by hand (see
+      // README.md) and isn't listed here, because managing a Custom Domain
+      // needs account-wide Workers access, and the CI token may only deploy
+      // this Worker. Deploys leave the attached domain alone.
+      "workers_dev": false,
+      "preview_urls": false,
+      // Bindings and vars aren't inherited from the top level.
+      "durable_objects": {
+        "bindings": [
+          { "name": "HOCUSPOCUS", "class_name": "HocuspocusDurableObject" },
+        ],
+      },
+      "vars": { "ALLOWED_ORIGINS": "https://slate-yjs.dev" },
+    },
+  },
+}

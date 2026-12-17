@@ -5,7 +5,8 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "composite": true,
-    "types": ["node"]
+    "lib": ["ESNext"],
+    "types": ["@cloudflare/workers-types"]
   },
   "references": []
 }

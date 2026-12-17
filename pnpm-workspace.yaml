@@ -15,3 +15,6 @@ allowBuilds:
   '@fortawesome/free-regular-svg-icons': false
   '@fortawesome/free-solid-svg-icons': false
   core-js-pure: false
+  # The binary comes from a platform optional dependency; the script only
+  # re-links it and checks its version.
+  workerd: false

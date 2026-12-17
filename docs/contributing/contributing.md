@@ -54,6 +54,8 @@ Then you can start the examples server with:
 pnpm dev
 ```
 
+This serves the frontend with Vite and runs the [example backend](https://github.com/slate-yjs/slate-yjs/tree/main/examples/backend), a Cloudflare Worker, locally with `wrangler dev` on port 1234. You don't need a Cloudflare account for it.
+
 ## Running Tests
 
 To run the tests, start by building the monorepo as described in the [Repository Setup](contributing.md#repository-setup) section.
