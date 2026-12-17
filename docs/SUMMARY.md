@@ -43,4 +43,4 @@
 - [Yjs Community](https://discuss.yjs.dev)
 - [Slate Slack](https://join.slack.com/t/slate-js/shared_invite/zt-f8t986ip-7dA1DyiqPpzootz1snKXkw)
 - [Slate Docs](https://docs.slatejs.org)
-- [Hocuspocus Docs](https://tiptap.dev/docs/hocuspocus/getting-started/overview)
+- [Hocuspocus Docs](https://hocuspocus.dev)

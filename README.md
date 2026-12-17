@@ -61,7 +61,7 @@ These awesome sponsors fund the development of slate-yjs:
 
 ## Why Yjs?
 
-Yjs offers a feature-rich rich text CRDT with best-in-class performance. It's used in production by multiple Fortune 500 companies and is the core of many collaborative editing applications. Moreover, it offers a very mature ecosystem with server-side solutions like [hocuspocus](https://tiptap.dev/docs/hocuspocus/getting-started/overview), enabling you to build robust and highly scalable collaborative/offline-first applications.
+Yjs offers a feature-rich rich text CRDT with best-in-class performance. It's used in production by multiple Fortune 500 companies and is the core of many collaborative editing applications. Moreover, it offers a very mature ecosystem with server-side solutions like [hocuspocus](https://hocuspocus.dev), enabling you to build robust and highly scalable collaborative/offline-first applications.
 
 For more detailed benchmarks about performance, you can take a look [here](https://github.com/dmonad/crdt-benchmarks).
 
@@ -113,7 +113,7 @@ These products use slate-yjs, and can give you an idea of what's possible:
 
 ## Questions?
 
-For questions around yjs, head over to the [Yjs Community](https://discuss.yjs.dev/). Trying to build a backend with [hocuspocus](https://tiptap.dev/docs/hocuspocus/getting-started/overview) and have questions? Take a look at the #hocuspocus channel in the [Tiptap Discord](https://discord.com/invite/WtJ49jGshW). Having issues with slate? There's a [Slack](https://join.slack.com/t/slate-js/shared_invite/zt-f8t986ip-7dA1DyiqPpzootz1snKXkw) for that as well.
+For questions around yjs, head over to the [Yjs Community](https://discuss.yjs.dev/). Trying to build a backend with [hocuspocus](https://hocuspocus.dev) and have questions? Take a look at the #hocuspocus channel in the [Tiptap Discord](https://discord.com/invite/WtJ49jGshW). Having issues with slate? There's a [Slack](https://join.slack.com/t/slate-js/shared_invite/zt-f8t986ip-7dA1DyiqPpzootz1snKXkw) for that as well.
 
 Any questions about slate-yjs? Post them in the [Discussions](https://github.com/slate-yjs/slate-yjs/discussions).
 
