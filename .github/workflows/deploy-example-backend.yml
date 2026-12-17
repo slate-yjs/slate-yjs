@@ -46,7 +46,7 @@ jobs:
       - name: Build @slate-yjs/core
         run: pnpm --filter @slate-yjs/core build
 
-      # The token may only deploy this one Worker; see examples/backend/README.md.
+      # The token may only deploy this one Worker.
       - name: Deploy
         run: pnpm --filter @slate-yjs/example-backend exec wrangler deploy --env production
         env:

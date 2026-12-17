@@ -11,22 +11,3 @@ The Worker only accepts WebSocket upgrades from the origins in `ALLOWED_ORIGINS`
 ## Deployment
 
 [`deploy-example-backend.yml`](../../.github/workflows/deploy-example-backend.yml) deploys the `production` environment, the Worker `slate-yjs-example-backend-production` at `wss://hocuspocus.slate-yjs.dev`. It runs on pushes to `main` that change this package or `packages/core`, and can be started by hand.
-
-The deploy token is scoped to this one Worker, so it can't change DNS, routes, custom domains or other Workers. Cloudflare doesn't let a Worker-scoped token create a Worker or manage a custom domain, so an account owner does both once:
-
-1. From the repository root, after `pnpm install` and `pnpm build`:
-
-   ```sh
-   cd examples/backend
-   pnpm exec wrangler login
-   pnpm exec wrangler deploy --env production --domain hocuspocus.slate-yjs.dev
-   pnpm exec wrangler logout
-   ```
-
-   This creates the Worker and its Durable Object, attaches the custom domain, and turns off the `workers.dev` and preview URLs. Later deploys leave the domain alone.
-
-2. Create an account API token (**Manage Account** > **Account API Tokens**) with a single policy: scope **Specified Workers** > `slate-yjs-example-backend-production`, permission **Individual Workers** > **Editor**.
-
-3. Create a GitHub environment named `example-backend` that only `main` can deploy to, and add the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to it.
-
-Changing the custom domain takes another deploy like step 1. A new Durable Object migration might too: Cloudflare's docs don't say whether a Worker-scoped token can apply one.
