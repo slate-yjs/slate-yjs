@@ -57,7 +57,7 @@ Send cursor data to other clients.
 
 Add an event listener for remote selection state/data changes. Will only be called while the editor is connected. Will be called with all current cursors on editor connect/disconnect.
 
-**`off(editor: CursorEditor, event: 'change', handler: RemoteCursorChangeEventListener): void`**
+**`off(editor: CursorEditor, event: 'change', listener: RemoteCursorChangeEventListener): void`**
 
 Remove an event listener for remote selection state/data changes.
 

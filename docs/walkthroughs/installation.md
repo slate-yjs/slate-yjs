@@ -140,7 +140,7 @@ const Editor = () => {
   }, [])
 
   // Set up the binding
-  const editor = useMemo(() => withYjs(withReact(createEditor()), sharedType), [])
+  const editor = useMemo(() => withReact(withYjs(createEditor(), sharedType)), [])
   const [value, setValue] = useState([])
 
   // Connect editor in useEffect to comply with concurrent mode requirements.

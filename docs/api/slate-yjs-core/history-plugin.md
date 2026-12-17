@@ -10,7 +10,7 @@
 
 **`captureTimeout?: number`**
 
-Time gap in ms after which a change will create a new history entry. Changes with a time gap <= captureTimeout will be merged into a single entry. Defaults to `500`.
+Time gap in ms after which a change will create a new history entry. Changes with a time gap < captureTimeout will be merged into a single entry. Defaults to `500`.
 
 **`deleteFilter?: (item: Y.Item) => boolean`**
 

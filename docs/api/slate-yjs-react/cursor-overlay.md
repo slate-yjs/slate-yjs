@@ -37,13 +37,13 @@ selections inside certain blocks yourself. If not set no nodes will be ignored.
 
 and returns an array containing:
 
-**`overlays: CursorOverlayState<TCursorData>[]`**
+**`overlays: CursorOverlayData<TCursorData>[]`**
 
 The cursor overlay states that need to be painted.
 
-**`refresh(sync?: boolean): void`**
+**`refresh(): void`**
 
-Used to refresh the cursor overlay positions. If sync != true, calls to refresh will be batched into one until the next animation frame.
+Clears the cached cursor overlay positions and re-renders the overlay immediately.
 
 <br/>
 
