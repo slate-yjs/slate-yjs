@@ -4,12 +4,10 @@ Slate-yjs aims to be the go-to collaboration solution for slate. Get started in 
 
 ### Sponsors 💖
 
-I'm currently looking for sponsors to fund the further development of slate-yjs. These awesome sponsors already fund the development:
+These awesome sponsors fund the development of slate-yjs:
 
 | <p><a href="https://www.sanalabs.com"><img src="https://github.com/sanalabs.png?size=100" alt=""><br><strong>Sana Labs</strong></a></p> |
 | :-------------------------------------------------------------------------------------------------------------------------------------: |
-
-[![](https://camo.githubusercontent.com/501c67be44d78593bc449dd38a1d043321b8550a1ceeebf8d4f0e70aa47f4eea/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4f70656e253230436f6c6c6563746976652d4265636f6d652532306125323073706f6e736f722d627269676874677265656e)](https://opencollective.com/y-collective/projects/slate-yjs)
 
 ### Why Yjs?
 

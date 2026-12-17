@@ -47,7 +47,7 @@ Slate-yjs aims to be the go-to collaboration solution for slate. Get started in 
 
 ## Sponsors 💖
 
-I'm currently looking for sponsors to fund further development of slate-yjs. These awesome sponsors already fund the development:
+These awesome sponsors fund the development of slate-yjs:
 
 <table>
   <tr>
@@ -59,20 +59,6 @@ I'm currently looking for sponsors to fund further development of slate-yjs. The
     </td>
   </tr>
 </table>
-
-<a href="https://opencollective.com/y-collective/projects/slate-yjs" alt="Sponsor">
-        <img src="https://img.shields.io/badge/Open%20Collective-Become%20a%20sponsor-brightgreen" /></a>
-
-<br/>
-<br/>
-
-Hosting provided by:
-
-<p>
-  <a href="https://www.digitalocean.com/?utm_medium=opensource&utm_source=slate-yjs">
-    <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/SVG/DO_Logo_horizontal_blue.svg" width="201px">
-  </a>
-</p>
 
 <br/>
 <br/>
