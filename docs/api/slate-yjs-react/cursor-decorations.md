@@ -11,7 +11,7 @@ Pros:
 
 Cons:
 
-- Since cursors overlays are part of the by slate rendered content, they change the underlying dom structure causing e.g. different line breaks when a remote user changes his selection.
+- Since cursor overlays are part of the by slate rendered content, they change the underlying dom structure causing e.g. different line breaks when a remote user changes his selection.
 - They potentially mess with autocorrect
 - Animating them is harder
 - They potentially provide worse performance since they require re-rendering of parts of the editor content on remote cursor change

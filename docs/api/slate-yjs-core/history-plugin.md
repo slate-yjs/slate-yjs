@@ -2,7 +2,7 @@
 
 ## withYHistory
 
-`withYHistory` facilitates a drop-in replacement for slates default history plugin which only keeps track of local changes and handles transformations, backed by Yjs's [UndoManger](https://docs.yjs.dev/api/undo-manager).
+`withYHistory` facilitates a drop-in replacement for slate's default history plugin which only keeps track of local changes and handles transformations, backed by Yjs's [UndoManager](https://docs.yjs.dev/api/undo-manager).
 
 <br/>
 
@@ -14,9 +14,9 @@ Time gap in ms after which a change will create a new history entry. Changes wit
 
 **`deleteFilter?: (item: Y.Item) => boolean`**
 
-Filter to specify which items undos/redos can delete. If the filter returns `false` the Y.Item won't be deleted even it's in the undo/redo scope.
+Filter to specify which items undos/redos can delete. If the filter returns `false` the Y.Item won't be deleted even if it's in the undo/redo scope.
 
-**`trackedOrigins?: Set<unkown>`**
+**`trackedOrigins?: Set<unknown>`**
 
 Origins to include inside the history. Defaults to `yjsEditor.localOrigin`. For more details take a look [here](https://docs.yjs.dev/api/undo-manager#example-specify-tracked-origins).
 
@@ -39,7 +39,7 @@ const editor = useMemo(
 
 ### Static methods
 
-**`isYHistoryEditor(value: unkown): value is YHistoryEditor`**
+**`isYHistoryEditor(value: unknown): value is YHistoryEditor`**
 
 Check if a value is a `YHistoryEditor`.
 

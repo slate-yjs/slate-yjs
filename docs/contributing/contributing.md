@@ -21,7 +21,7 @@ Any issue you open must include:
 
 ## Asking Questions
 
-For questions around yjs, head over to the [Yjs Community](https://discuss.yjs.dev/). Trying to build a backend with [hocuspocus](https://www.hocuspocus.dev/) and have questions? Take a look at the #hocuspocus channel in the [TipTap Discord](https://discord.com/invite/WtJ49jGshW). Having issues with slate? There's a there's a [Slack](https://slate-slack.herokuapp.com/) for that as well.
+For questions around yjs, head over to the [Yjs Community](https://discuss.yjs.dev/). Trying to build a backend with [hocuspocus](https://www.hocuspocus.dev/) and have questions? Take a look at the #hocuspocus channel in the [Tiptap Discord](https://discord.com/invite/WtJ49jGshW). Having issues with slate? There's a [Slack](https://slate-slack.herokuapp.com/) for that as well.
 
 Any questions about slate-yjs itself? Post them in the [Discussions](https://github.com/slate-yjs/slate-yjs/discussions).
 
@@ -72,4 +72,4 @@ In addition to tests you should also run the linter:
 pnpm lint
 ```
 
-This will catch TypeScript, Prettier, and Eslint errors.
+This will catch TypeScript, Prettier, and ESLint errors.

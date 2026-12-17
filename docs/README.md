@@ -13,11 +13,11 @@ I'm currently looking for sponsors to fund the further development of slate-yjs.
 
 ### Why Yjs?
 
-Yjs offers a feature-rich rich text CRDT with best-in-class performance. It's used in production by multiple fortune 500 companies and is the core of many collaborative editing applications. Moreover, it offers a very mature ecosystem with server-side solutions like [hocuspocus](https://www.hocuspocus.dev), enabling you to build robust and highly scalable collaborative/offline-first applications.
+Yjs offers a feature-rich rich text CRDT with best-in-class performance. It's used in production by multiple Fortune 500 companies and is the core of many collaborative editing applications. Moreover, it offers a very mature ecosystem with server-side solutions like [hocuspocus](https://www.hocuspocus.dev), enabling you to build robust and highly scalable collaborative/offline-first applications.
 
 For more detailed benchmarks about performance, you can take a look [here](https://github.com/dmonad/crdt-benchmarks).
 
-Why a CDRT over OT? While many current collaborative text editing applications rely on OT (e.g., google docs with ShareJS), it only provides a subset of the functionally CRDTs offer due to the dependence on a central server. In other words: CRDTS can do everything OT can, but OT simply can't.
+Why a CRDT over OT? While many current collaborative text editing applications rely on OT (e.g., Google Docs with ShareJS), it only provides a subset of the functionality CRDTs offer due to the dependence on a central server. In other words: CRDTs can do everything OT can, but OT simply can't.
 
 You can read more about this [here](https://josephg.com/blog/crdts-are-the-future/).
 
@@ -27,7 +27,7 @@ You can read more about this [here](https://josephg.com/blog/crdts-are-the-futur
 
 ### Packages
 
-Slate-yjs's codebase is monorepo managed with [pnpm workspaces](https://pnpm.io/workspaces). It consists of a handful of packages—although you won't always use all of them:
+Slate-yjs's codebase is a monorepo managed with [pnpm workspaces](https://pnpm.io/workspaces). It consists of a handful of packages—although you won't always use all of them:
 
 | **Package**                          |                                                                                                                                                                                                                                                                                          **Version** |                                                                                                                                                                                                                                                                                                                                                               **Size** | **Description**                                |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ---------------------------------------------- |
@@ -36,7 +36,7 @@ Slate-yjs's codebase is monorepo managed with [pnpm workspaces](https://pnpm.io/
 
 ### Questions?
 
-For questions around yjs, head over to the [Yjs Community](https://discuss.yjs.dev). Trying to build a backend with [hocuspocus](https://www.hocuspocus.dev) and have questions? Take a look at the #hocuspocus channel in the [TipTap Discord](https://discord.com/invite/WtJ49jGshW). Have issues with slate? There's a [Slack](https://slate-slack.herokuapp.com) for that as well.
+For questions around yjs, head over to the [Yjs Community](https://discuss.yjs.dev). Trying to build a backend with [hocuspocus](https://www.hocuspocus.dev) and have questions? Take a look at the #hocuspocus channel in the [Tiptap Discord](https://discord.com/invite/WtJ49jGshW). Have issues with slate? There's a [Slack](https://slate-slack.herokuapp.com) for that as well.
 
 Any questions about slate-yjs? Post them in the [Discussions](https://github.com/slate-yjs/slate-yjs/discussions).
 

@@ -6,7 +6,7 @@
 
 Pros:
 
-- Since cursors overlays aren't part of the by slate rendered content, they don't change the underlying dom structure causing e.g. different line breaks when a remote user changes his selection.
+- Since cursor overlays aren't part of the by slate rendered content, they don't change the underlying dom structure causing e.g. different line breaks when a remote user changes his selection.
 - They don't mess with autocorrect
 - Animating them is easier
 - They potentially provide better performance since they don't require re-rendering of parts of the editor content on remote cursor change
@@ -22,20 +22,20 @@ Cons:
 
 **`containerRef`**
 
-If set, all returned positions will be relative to the containers position.
+If set, all returned positions will be relative to the container's position.
 
 **`refreshOnResize`**
 
-Set whether the cursors overlay positions should be automatically refreshed on container (provided via containerRef) resize. Defaults to `true`. If set to `'debounced'` the overlay positions will only be updated each animationFrame.
+Set whether the cursor overlay positions should be automatically refreshed on container (provided via containerRef) resize. Defaults to `true`. If set to `'debounced'` the overlay positions will only be updated each animationFrame.
 
 **`shouldGenerateOverlay`**
 
-`NodeMatch` to filter out text nodes that should not be included when retuning overlay positions. Useful for handing the rendering of remote
+`NodeMatch` to filter out text nodes that should not be included when returning overlay positions. Useful for handling the rendering of remote
 selections inside certain blocks yourself. If not set no nodes will be ignored.
 
 <br/>
 
-and returns and array containing:
+and returns an array containing:
 
 **`overlays: CursorOverlayState<TCursorData>[]`**
 

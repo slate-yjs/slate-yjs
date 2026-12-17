@@ -83,7 +83,7 @@ export function useRemoteCursorOverlayPositions<
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     // We have a container ref but the ref is null => container
-    // isn't mounted to we can't calculate the selection rects.
+    // isn't mounted so we can't calculate the selection rects.
     if (containerRef && !containerRef.current) {
       return;
     }

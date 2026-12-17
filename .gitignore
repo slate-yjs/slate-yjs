@@ -25,7 +25,7 @@ node_modules/
 # Mac OS
 .DS_Store
 
-# Intellij Configuration Files
+# IntelliJ Configuration Files
 .idea/
 
 # SQLite DBs

@@ -2,7 +2,7 @@
 
 ## withYjs
 
-The Yjs plugin facilitates the code yjs binding is acts as the baseline of all other by slate-yjs provided plugins and packages.
+The Yjs plugin facilitates the core yjs binding and acts as the baseline of all other by slate-yjs provided plugins and packages.
 
 <br/>
 
@@ -10,13 +10,13 @@ The Yjs plugin facilitates the code yjs binding is acts as the baseline of all o
 
 **`autoConnect?: boolean`**
 
-Whether to automatically connect after plugin creation defaults to `false`.
+Whether to automatically connect after plugin creation. Defaults to `false`.
 
-**`localOrigin?: unkown`**
+**`localOrigin?: unknown`**
 
 Yjs origin used when applying local operations. Defaults to the unexported `DEFAULT_LOCAL_ORIGIN` symbol.
 
-**`positionStorageOrigin?: unkown`**
+**`positionStorageOrigin?: unknown`**
 
 Yjs origin used when creating stored positions. Defaults to the unexported `DEFAULT_POSITION_STORAGE_ORIGIN` symbol.
 
@@ -98,7 +98,7 @@ Retrieve a [stored position](../../concepts/stored-positions.md) by key. `undefi
 
 **`storedPositionsRelative(editor: YjsEditor): Record<string, Y.RelativePosition>`**
 
-Retrieve all [stored positions](../../concepts/stored-positions.md) as a object mapping from storage key to relative position.
+Retrieve all [stored positions](../../concepts/stored-positions.md) as an object mapping from storage key to relative position.
 
 ### Instance methods
 
@@ -126,7 +126,7 @@ Disconnect the editor from the shared type by detaching the appropriate event ha
 
 **`isLocalOrigin: (origin: unknown) => void`**
 
-Determine whether a origin is local. I.e. whether changes to the yjs document with this origin should be applied to the slate doc.
+Determine whether an origin is local. I.e. whether changes to the yjs document with this origin should be applied to the slate doc.
 
 ### Instance fields
 

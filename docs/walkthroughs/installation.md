@@ -139,7 +139,7 @@ const Editor = () => {
     return sharedType
   }, [])
 
-  // Setup the binding
+  // Set up the binding
   const editor = useMemo(() => withYjs(withReact(createEditor()), sharedType), [])
   const [value, setValue] = useState([])
 
@@ -180,7 +180,7 @@ const Editor = () => {
     return sharedType
   }, [])
 
-  // Setup the binding
+  // Set up the binding
   const editor = useMemo(() => {
     const e = withReact(withYjs(createEditor(), sharedType));
 

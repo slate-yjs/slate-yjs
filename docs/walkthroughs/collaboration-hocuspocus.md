@@ -12,7 +12,7 @@ import * as Y from 'yjs';
 
 const initialValue = [{ type: 'paragraph', children: [{ text: '' }] }];
 
-// Setup the server
+// Set up the server
 const server = new Server({
   port: 1234,
 
