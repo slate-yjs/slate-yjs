@@ -12,7 +12,7 @@ import * as Y from 'yjs';
 
 const initialValue = [{ type: 'paragraph', children: [{ text: '' }] }];
 
-// Setup the server
+// Set up the server
 const server = new Server({
   port: 1234,
 
@@ -40,12 +40,12 @@ server.listen();
 ```javascript
 import { HocuspocusProvider } from '@hocuspocus/provider';
 import { withYjs, YjsEditor, withYHistory } from '@slate-yjs/core';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { createEditor, Descendant, Editor, Transforms } from 'slate';
+import React, { useEffect, useMemo, useState } from 'react';
+import { createEditor, Editor, Transforms } from 'slate';
 import { Editable, Slate, withReact } from 'slate-react';
 import * as Y from 'yjs';
 
-export function Editor() {
+export function CollaborativeEditor() {
   const [value, setValue] = useState([]);
   const [synced, setSynced] = useState(false);
 

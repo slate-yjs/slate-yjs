@@ -2,7 +2,7 @@
 
 ## withCursors
 
-`withCursors` facilitates the base layer used by frontend specific implementations/utils like `@slate-yjs/react'`s `useRemoteCursorOverlayPositions`. It contains a common way to send and subscribe to cursor data backed by Yjs's [awareness](https://docs.yjs.dev/getting-started/adding-awareness) feature.
+`withCursors` facilitates the base layer used by frontend specific implementations/utils like `@slate-yjs/react`'s `useRemoteCursorOverlayPositions`. It contains a common way to send and subscribe to cursor data backed by Yjs's [awareness](https://docs.yjs.dev/getting-started/adding-awareness) feature.
 
 > Not all yjs transports support awareness yet. Depending on which transport you use, this feature might not be available.
 
@@ -41,7 +41,7 @@ const editor = useMemo(
 
 ### Static methods
 
-**`isCursorEditor(value: unkown): value is CursorEditor`**
+**`isCursorEditor(value: unknown): value is CursorEditor`**
 
 Check if a value is a `CursorEditor`.
 
@@ -57,7 +57,7 @@ Send cursor data to other clients.
 
 Add an event listener for remote selection state/data changes. Will only be called while the editor is connected. Will be called with all current cursors on editor connect/disconnect.
 
-**`off(editor: CursorEditor, event: 'change', handler: RemoteCursorChangeEventListener): void`**
+**`off(editor: CursorEditor, event: 'change', listener: RemoteCursorChangeEventListener): void`**
 
 Remove an event listener for remote selection state/data changes.
 
@@ -71,7 +71,7 @@ Get cursor states of all remote clients. Returns an object mapping from client i
 
 ### Instance methods
 
-Replace these methods to modify the original behavior of the YCursorEditor when building Plugins. When modifying behavior, call the original method when appropriate.
+Replace these methods to modify the original behavior of the CursorEditor when building Plugins. When modifying behavior, call the original method when appropriate.
 
 **`sendCursorPosition(range: Range | null): void`**
 
@@ -83,9 +83,9 @@ Send cursor data to other clients.
 
 ### Instance fields
 
-**`awarness: Awareness`**
+**`awareness: Awareness`**
 
-The Awareness backing the YCursorEditor instance.
+The Awareness backing the CursorEditor instance.
 
 **`cursorDataField: string`**
 

@@ -11,7 +11,7 @@ Pros:
 
 Cons:
 
-- Since cursors overlays are part of the by slate rendered content, they change the underlying dom structure causing e.g. different line breaks when a remote user changes his selection.
+- Since cursor overlays are part of the by slate rendered content, they change the underlying dom structure causing e.g. different line breaks when a remote user changes his selection.
 - They potentially mess with autocorrect
 - Animating them is harder
 - They potentially provide worse performance since they require re-rendering of parts of the editor content on remote cursor change
@@ -23,11 +23,11 @@ Cons:
 **`carets`**
 
 If set to true, useDecorateRemoteCursors will provide explicit decorations for remote carets. Defaults to true. Carets will be decorated
-as ``{ [`remote-cursor-${id}`]: CursorState<TCursorData> }``
+as ``{ [`remote-caret-${id}`]: CursorState<TCursorData> }``
 
 <br/>
 
-and returns a decorate function meant to be passed to `Editable.decorate`. Cursor ranges will be decorated as ``{ [`remote-cursor-${id}`]: CursorState<TCursorData> }`` and carets (if not disabled) as ``{ [`remote-caret-${id}`]: CursorState<TCursorData> & { isBackward: boolean } }``.
+and returns a decorate function meant to be passed to `Editable.decorate`. Cursor ranges will be decorated as ``{ [`remote-cursor-${id}`]: CursorState<TCursorData> }`` and carets (if not disabled) as ``{ [`remote-caret-${id}`]: CursorState<TCursorData> }``.
 Both decoration types can be received on a leaf-level using the `getRemoteCursorsOnLeaf` and `getRemoteCaretsOnLeaf` helpers.
 
 <br/>

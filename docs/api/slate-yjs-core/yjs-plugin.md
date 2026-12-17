@@ -2,7 +2,7 @@
 
 ## withYjs
 
-The Yjs plugin facilitates the code yjs binding is acts as the baseline of all other by slate-yjs provided plugins and packages.
+The Yjs plugin facilitates the core yjs binding and acts as the baseline of all other by slate-yjs provided plugins and packages.
 
 <br/>
 
@@ -10,13 +10,13 @@ The Yjs plugin facilitates the code yjs binding is acts as the baseline of all o
 
 **`autoConnect?: boolean`**
 
-Whether to automatically connect after plugin creation defaults to `false`.
+Whether to automatically connect after plugin creation. Defaults to `false`.
 
-**`localOrigin?: unkown`**
+**`localOrigin?: unknown`**
 
 Yjs origin used when applying local operations. Defaults to the unexported `DEFAULT_LOCAL_ORIGIN` symbol.
 
-**`positionStorageOrigin?: unkown`**
+**`positionStorageOrigin?: unknown`**
 
 Yjs origin used when creating stored positions. Defaults to the unexported `DEFAULT_POSITION_STORAGE_ORIGIN` symbol.
 
@@ -49,7 +49,7 @@ Check if a value is a `YjsEditor`
 
 Get the local changes (slate operation + editor state) that haven't been flushed yet.
 
-**`storeLocalOperation(editor: YjsEditor, op: Operation): void`**
+**`storeLocalChange(editor: YjsEditor, op: Operation): void`**
 
 Store slate operation as local change.
 
@@ -59,7 +59,7 @@ Flush local changes by applying them to the shared root.
 
 Local changes are queued and written to Yjs in `editor.onChange`, which Slate calls in a microtask after a batch of operations. In a browser this happens before the next network message. If you edit the editor and apply remote updates in the same synchronous task, for example on a server, in tests, or when applying a batch of updates in a loop, call `YjsEditor.flushLocalChanges(editor)` (or `editor.onChange()`) after your edits and before applying the updates. Otherwise the queued changes are applied against a document that has already changed. slate-yjs logs a warning the first time this happens.
 
-**`applyRemoteEvents(editor: YjsEditor, events: Y.YEvent[], origin: unknown): void`**
+**`applyRemoteEvents(editor: YjsEditor, events: Y.YEvent<Y.XmlText>[], origin: unknown): void`**
 
 Apply Yjs events to the editor with origin.
 
@@ -84,7 +84,7 @@ applying or the origin the current operation should be applied with. Defaults to
 
 Apply a series of changes inside a synchronous `fn` inside the context of the specified origin.
 
-**`isLocal(editor: YjsEditor): void`**
+**`isLocal(editor: YjsEditor): boolean`**
 
 Check whether the current origin context is local.
 
@@ -98,17 +98,17 @@ Retrieve a [stored position](../../concepts/stored-positions.md) by key. `undefi
 
 **`storedPositionsRelative(editor: YjsEditor): Record<string, Y.RelativePosition>`**
 
-Retrieve all [stored positions](../../concepts/stored-positions.md) as a object mapping from storage key to relative position.
+Retrieve all [stored positions](../../concepts/stored-positions.md) as an object mapping from storage key to relative position.
 
 ### Instance methods
 
 Replace these methods to modify the original behavior of the yjs editor when building Plugins. When modifying behavior, call the original method when appropriate.
 
-**`applyRemoteEvents: (events: Y.YEvent[], origin: unknown) => void`**
+**`applyRemoteEvents: (events: Y.YEvent<Y.XmlText>[], origin: unknown) => void`**
 
 Apply Yjs events to the editor with origin.
 
-**`storeLocalOperation: (op: Operation) => void`**
+**`storeLocalChange: (op: Operation) => void`**
 
 Store slate operation as local change.
 
@@ -124,9 +124,9 @@ Connect the editor to the shared type by overwriting the current editor value wi
 
 Disconnect the editor from the shared type by detaching the appropriate event handlers and flushing the local changes.
 
-**`isLocalOrigin: (origin: unknown) => void`**
+**`isLocalOrigin: (origin: unknown) => boolean`**
 
-Determine whether a origin is local. I.e. whether changes to the yjs document with this origin should be applied to the slate doc.
+Determine whether an origin is local. I.e. whether changes to the yjs document with this origin should not be applied to the slate doc.
 
 ### Instance fields
 

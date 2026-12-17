@@ -41,6 +41,6 @@
 
 - [Yjs Docs](https://docs.yjs.dev)
 - [Yjs Community](https://discuss.yjs.dev)
-- [Slate Slack](https://slate-slack.herokuapp.com)
+- [Slate Slack](https://join.slack.com/t/slate-js/shared_invite/zt-f8t986ip-7dA1DyiqPpzootz1snKXkw)
 - [Slate Docs](https://docs.slatejs.org)
-- [Hocuspocus Docs](http://hocuspocus.dev/)
+- [Hocuspocus Docs](https://hocuspocus.dev)
