@@ -38,7 +38,7 @@ const initialValue = [{
   children: [{ text: 'A line of text in a paragraph.' }],
 }]
 
-const Editor = () => {
+const CollaborativeEditor = () => {
   const editor = useMemo(() => withReact(createEditor()), [])
   const [value, setValue] = useState(initialValue)
 
@@ -61,7 +61,7 @@ const initialValue = [{
   children: [{ text: 'A line of text in a paragraph.' }],
 }]
 
-const Editor = () => {
+const CollaborativeEditor = () => {
   // Create a yjs document and get the shared type
   const sharedType = useMemo(() => {
     const yDoc = new Y.Doc()
@@ -93,7 +93,7 @@ const initialValue = [{
   children: [{ text: 'A line of text in a paragraph.' }],
 }]
 
-const Editor = () => {
+const CollaborativeEditor = () => {
   // Create a yjs document and get the shared type
   const sharedType = useMemo(() => {
     const yDoc = new Y.Doc()
@@ -127,7 +127,7 @@ const initialValue = [{
   children: [{ text: 'A line of text in a paragraph.' }],
 }]
 
-const Editor = () => {
+const CollaborativeEditor = () => {
   // Create a yjs document and get the shared type
   const sharedType = useMemo(() => {
     const yDoc = new Y.Doc()
@@ -163,12 +163,14 @@ const Editor = () => {
 When collaborating with other users the asynchronous nature of applying changes can result in a state where slate has no children. Rendering this state will result in a crash. To avoid the issue we have to add a normalization rule to ensure the slate state is always valid.
 
 ```jsx
+import { Editor, Transforms } from 'slate'
+
 const initialValue = [{
   type: 'paragraph',
   children: [{ text: 'A line of text in a paragraph.' }],
 }]
 
-const Editor = () => {
+const CollaborativeEditor = () => {
   // Create a yjs document and get the shared type
   const sharedType = useMemo(() => {
     const yDoc = new Y.Doc()
