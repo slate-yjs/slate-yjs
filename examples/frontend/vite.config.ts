@@ -8,9 +8,11 @@ import windi from 'vite-plugin-windicss';
 export default defineConfig({
   plugins: [react({ fastRefresh: false }), windi()],
   server: { open: true },
-  // faker uses BigInt literals, which the default es2019 target can't
-  // transpile.
-  build: { target: 'es2020' },
+  // faker uses BigInt literals and class fields. The default es2019 target
+  // can't transpile the BigInt literals, and vite 2's esbuild breaks the class
+  // fields when lowering them for es2020 ("Must call super constructor" on
+  // load). The dev server pre-bundles dependencies for this target too.
+  build: { target: 'es2022' },
   resolve: {
     dedupe: ['slate', 'slate-react', 'yjs', 'y-protocols'],
   },
