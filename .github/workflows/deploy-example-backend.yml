@@ -1,0 +1,54 @@
+name: deploy-example-backend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'examples/backend/**'
+      # The Worker bundles @slate-yjs/core.
+      - 'packages/core/**'
+      - '.github/workflows/deploy-example-backend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  deploy:
+    name: Deploy
+    # Only main can deploy to this environment. Keep the Cloudflare secrets on
+    # the environment rather than the repository, so a copy of this workflow
+    # on another branch can't read them.
+    environment: example-backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          cache: pnpm
+          node-version-file: '.nvmrc'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The Worker imports @slate-yjs/core's build output.
+      - name: Build @slate-yjs/core
+        run: pnpm --filter @slate-yjs/core build
+
+      # The token may only deploy this one Worker.
+      - name: Deploy
+        run: pnpm --filter @slate-yjs/example-backend exec wrangler deploy --env production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

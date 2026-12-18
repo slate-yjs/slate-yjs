@@ -67,7 +67,14 @@
     "import/no-default-export": "error",
     "import/no-unresolved": [
       "error",
-      { "ignore": ["virtual:windi.css", "virtual:windi-devtools"] }
+      {
+        "ignore": [
+          "virtual:windi.css",
+          "virtual:windi-devtools",
+          // Provided by the Workers runtime.
+          "cloudflare:workers"
+        ]
+      }
     ],
     "consistent-return": "off",
     "no-prototype-builtins": "off",

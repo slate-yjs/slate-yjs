@@ -28,5 +28,5 @@ node_modules/
 # Intellij Configuration Files
 .idea/
 
-# SQLite DBs
-*.sqlite
+# Wrangler local state and build output
+.wrangler/
