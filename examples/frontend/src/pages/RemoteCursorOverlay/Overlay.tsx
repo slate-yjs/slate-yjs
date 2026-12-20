@@ -42,7 +42,7 @@ function RemoteSelection({
   }
 
   const selectionStyle: CSSProperties = {
-    // Add a opacity to the background color
+    // Add an opacity to the background color
     backgroundColor: addAlpha(data.color, 0.5),
   };
 

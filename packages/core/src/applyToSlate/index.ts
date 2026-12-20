@@ -6,8 +6,9 @@ import { translateYTextEvent } from './textEvent';
  * Translate a yjs event into slate operations. The editor state has to match the
  * yText state before the event occurred.
  *
- * @param sharedType
- * @param op
+ * @param sharedRoot
+ * @param editor
+ * @param event
  */
 export function translateYjsEvent(
   sharedRoot: Y.XmlText,

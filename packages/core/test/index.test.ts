@@ -23,7 +23,7 @@ async function normalizedSlateDoc(sharedRoot: Y.XmlText) {
 }
 
 async function runCollaborationTest({ module }: FixtureModule) {
-  // Setup 'local' editor
+  // Set up 'local' editor
   const { input, run, expected } = module;
   const editor = await withTestingElements(input);
 
@@ -41,7 +41,7 @@ async function runCollaborationTest({ module }: FixtureModule) {
   // Editor state after run should match shared root.
   expect(await normalizedSlateDoc(editor.sharedRoot)).toEqual(editor.children);
 
-  // Setup remote editor with input base state
+  // Set up remote editor with input base state
   const remoteDoc = new Y.Doc();
   Y.applyUpdateV2(remoteDoc, baseState);
   const remote = await withTestingElements(createEditor(), remoteDoc);
