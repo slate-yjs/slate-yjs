@@ -1,14 +1,14 @@
-name: deploy-example-backend
+name: deploy-example
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'examples/backend/**'
-      # The Worker bundles @slate-yjs/core.
-      - 'packages/core/**'
-      - '.github/workflows/deploy-example-backend.yml'
+      - 'examples/**'
+      # Both Workers bundle the packages.
+      - 'packages/**'
+      - '.github/workflows/deploy-example.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
     # Only main can deploy to this environment. Keep the Cloudflare secrets on
     # the environment rather than the repository, so a copy of this workflow
     # on another branch can't read them.
-    environment: example-backend
+    environment: example
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,13 +42,24 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      # The Worker imports @slate-yjs/core's build output.
-      - name: Build @slate-yjs/core
-        run: pnpm --filter @slate-yjs/core build
+      # The Workers import the packages' build output.
+      - name: Build packages
+        run: pnpm --filter @slate-yjs/core --filter @slate-yjs/react build
 
-      # The token may only deploy this one Worker.
-      - name: Deploy
+      - name: Build frontend
+        run: pnpm --filter @slate-yjs/example build
+        env:
+          VITE_HOCUSPOCUS_ENDPOINT_URL: wss://hocuspocus.slate-yjs.dev
+
+      # The token may only deploy these two Workers.
+      - name: Deploy backend
         run: pnpm --filter @slate-yjs/example-backend exec wrangler deploy --env production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy frontend
+        run: pnpm --filter @slate-yjs/example exec wrangler deploy --env production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
