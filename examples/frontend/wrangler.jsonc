@@ -1,0 +1,25 @@
+// Serves the Vite build in dist/ as static assets, with no Worker script. CI
+// builds with VITE_HOCUSPOCUS_ENDPOINT_URL set to the production backend and
+// deploys the Worker `slate-yjs-example-production` with
+// `wrangler deploy --env production`; the account comes from
+// CLOUDFLARE_ACCOUNT_ID.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "slate-yjs-example",
+  // The newest date the workerd bundled with wrangler supports.
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for client-side routes such as /simple.
+    "not_found_handling": "single-page-application",
+  },
+  "env": {
+    "production": {
+      // Serve only on the custom domain slate-yjs.dev: no workers.dev or
+      // preview URLs. As with the backend, the domain is attached once by hand,
+      // so the CI token only needs access to this Worker.
+      "workers_dev": false,
+      "preview_urls": false,
+    },
+  },
+}

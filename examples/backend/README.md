@@ -10,4 +10,4 @@ The Worker only accepts WebSocket upgrades from the origins in `ALLOWED_ORIGINS`
 
 ## Deployment
 
-[`deploy-example-backend.yml`](../../.github/workflows/deploy-example-backend.yml) deploys the `production` environment, the Worker `slate-yjs-example-backend-production` at `wss://hocuspocus.slate-yjs.dev`. It runs on pushes to `main` that change this package or `packages/core`, and can be started by hand.
+[`deploy-example.yml`](../../.github/workflows/deploy-example.yml) deploys the `production` environment, the Worker `slate-yjs-example-backend-production` at `wss://hocuspocus.slate-yjs.dev`, together with the frontend Worker `slate-yjs-example-production` at https://slate-yjs.dev. It runs on pushes to `main` that change the examples or packages, and can be started by hand.
