@@ -27,7 +27,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.2",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "prettier": "^3.10.2",
     "slate-hyperscript": "^0.138.3",
     "typescript": "^6.0.3",
